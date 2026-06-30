@@ -1,0 +1,248 @@
+.hero {
+  position: relative;
+  padding: 64px 0 0;
+  overflow: visible;
+}
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.hero__heading {
+  font-size: clamp(34px, 5.4vw, 56px);
+  font-weight: 700;
+  line-height: 1.08;
+  margin-top: 18px;
+}
+
+.hero__highlight {
+  position: relative;
+  display: inline-block;
+}
+
+.hero__highlight::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 8px;
+  background: var(--color-accent-red);
+  opacity: 0.55;
+  border-radius: 4px;
+  transform: scaleX(1.02) rotate(-0.6deg);
+  z-index: -1;
+}
+
+.hero__subtext {
+  margin-top: 20px;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--color-text-muted);
+  max-width: 540px;
+}
+
+.hero__cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 32px;
+}
+
+.hero__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  margin-top: 52px;
+}
+
+.hero__stat {
+  display: flex;
+  flex-direction: column;
+}
+
+.hero__stat-value {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.hero__stat-label {
+  font-size: 14px;
+  color: var(--color-text-muted);
+  margin-top: 2px;
+}
+
+.hero__stat-note {
+  font-size: 11px;
+  color: var(--color-text-faint);
+  font-family: var(--font-mono);
+  margin-top: 2px;
+}
+
+/* Floating cards */
+.hero__visual {
+  position: relative;
+  min-height: 340px;
+}
+
+.floating-card {
+  position: absolute;
+  width: 230px;
+  background: var(--color-card-cream);
+  color: var(--color-card-cream-text);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  box-shadow: 0 20px 40px -16px rgba(0, 0, 0, 0.45);
+}
+
+.floating-card__title {
+  font-size: 19px;
+  font-weight: 700;
+  margin-top: 16px;
+  font-family: var(--font-display);
+}
+
+.floating-card__meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-family: var(--font-mono);
+  margin-top: 8px;
+  color: #574e3c;
+}
+
+.card-tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1.5px solid currentColor;
+}
+
+.card-tag--lost {
+  color: #c0392b;
+}
+.card-tag--found {
+  color: #1f7a4d;
+}
+.card-tag--returned {
+  color: #1f7a4d;
+}
+
+.floating-card--one {
+  top: 0;
+  left: 4%;
+  transform: rotate(-4deg);
+}
+.floating-card--two {
+  top: 38%;
+  left: 38%;
+  transform: rotate(3deg);
+}
+.floating-card--three {
+  top: 70%;
+  left: 2%;
+  transform: rotate(-2deg);
+}
+
+/* Search bar */
+.search-bar {
+  margin-top: 72px;
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  box-shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.5);
+}
+
+.search-bar__field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--color-bg-soft);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 0 14px;
+  height: 48px;
+  flex: 1 1 160px;
+}
+
+.search-bar__field--query {
+  flex: 3 1 280px;
+}
+
+.search-bar__icon {
+  color: var(--color-text-faint);
+  flex-shrink: 0;
+}
+
+.search-bar__field input,
+.search-bar__field select {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--color-text);
+  font-size: 14px;
+  width: 100%;
+  height: 100%;
+}
+
+.search-bar__field select {
+  cursor: pointer;
+}
+
+.search-bar__submit {
+  flex: 0 0 auto;
+  height: 48px;
+}
+
+.trending {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0 56px;
+  font-size: 13px;
+  color: var(--color-text-faint);
+}
+
+.trending__tag {
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 13px;
+}
+
+.trending__tag:hover {
+  border-color: var(--color-accent-blue);
+  color: var(--color-text);
+}
+
+@media (min-width: 920px) {
+  .hero__grid {
+    grid-template-columns: 1.1fr 0.9fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero__visual {
+    display: none;
+  }
+  .search-bar {
+    margin-top: 40px;
+  }
+}
